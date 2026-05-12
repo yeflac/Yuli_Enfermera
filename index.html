@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi Yuli Preciosa 💖</title>
+    <link rel="icon" href="icono.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600;700&display=swap');
+
+        :root {
+            --pink-light: #fff0f5;
+            --pink-medium: #ffb3d9;
+            --pink-dark: #ff66b2;
+            --pink-envelope: #ff4d94;
+            --text-color: #5a3d4a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-color);
+            background: linear-gradient(-45deg, #ffe6f2, #ffb3d9, #ffcce6, #fff0f5);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- PANTALLA 1: EL SOBRE --- */
+        #pantalla-sobre {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            transition: opacity 1s ease;
+        }
+
+        .env-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Construcción del sobre en CSS puro para evitar cuadros blancos */
+        .env-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: #ff80bf;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(255, 102, 178, 0.4);
+        }
+
+        .env-flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 110px 150px 0 150px;
+            border-color: var(--pink-envelope) transparent transparent transparent;
+            z-index: 4;
+            transform-origin: top;
+            transition: transform 0.6s ease, z-index 0.6s;
+        }
+
+        .env-front-left {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 200px 0 0 150px;
+            border-color: transparent transparent transparent #ff66b2;
+            z-index: 3;
+        }
+
+        .env-front-right {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 200px 150px 0 0;
+            border-color: transparent #ff66b2 transparent transparent;
+            z-index: 3;
+        }
+
+        .env-front-bottom {
+            position: absolute;
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 0 150px 110px 150px;
+            border-color: transparent transparent #ff99cc transparent;
+            z-index: 3;
+        }
+
+        .env-letter {
+            position: absolute;
+            width: 260px;
+            height: 180px;
+            left: 20px;
+            bottom: 10px;
+            background: #fff;
+            border-radius: 8px;
+            z-index: 2;
+            transition: transform 0.8s ease, z-index 0.8s;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .env-letter img {
+            width: 60px;
+            border-radius: 10px;
+        }
+
+        .tap-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(255, 102, 178, 0.2);
+            animation: pulseText 1.5s infinite;
+            transition: opacity 0.5s ease;
+        }
+
+        @keyframes pulseText {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Animación de apertura */
+        .env-wrapper.open .env-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .env-wrapper.open .env-letter {
+            transform: translateY(-120px);
+            z-index: 5;
+        }
+        .env-wrapper.open {
+            animation: none;
+        }
+
+        /* --- PANTALLA 2: LA CARTA --- */
+        #pantalla-carta {
+            display: none;
+            padding: 20px;
+            padding-bottom: 80px;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .carta-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 35px rgba(255, 102, 178, 0.3);
+            border: 2px solid var(--pink-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decoración de las esquinas */
+        .carta-container::before, .carta-container::after {
+            content: '🎀';
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+        .carta-container::before { top: 10px; left: 10px; }
+        .carta-container::after { top: 10px; right: 10px; }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            text-align: center;
+            color: var(--pink-envelope);
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            line-height: 1.1;
+        }
+
+        .gifs-header {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .gifs-header img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(255, 102, 178, 0.4);
+            animation: bounceIn 3s infinite alternate;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        .icons {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            letter-spacing: 15px;
+            animation: gentleShake 4s infinite;
+        }
+
+        @keyframes gentleShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-3deg); }
+            75% { transform: rotate(3deg); }
+        }
+
+        .carta-texto p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 20px;
+            color: #4a333d;
+            padding: 0 10px;
+        }
+
+        .highlight {
+            color: var(--pink-envelope);
+            font-weight: 700;
+            background: rgba(255, 179, 217, 0.2);
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+
+        .center-gif {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .center-gif img {
+            width: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--pink-light);
+            box-shadow: 0 10px 20px rgba(255, 102, 178, 0.3);
+        }
+
+        .firma {
+            margin-top: 40px;
+            text-align: right;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--pink-envelope);
+            padding-right: 20px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Partículas flotantes */
+        #particulas-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 5;
+        }
+
+        .particula {
+            position: absolute;
+            bottom: -10vh;
+            animation: flotarHaciaArriba linear infinite;
+        }
+
+        @keyframes flotarHaciaArriba {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="particulas-container"></div>
+
+    <!-- PANTALLA 1: EL SOBRE -->
+    <div id="pantalla-sobre">
+        <div class="env-wrapper" onclick="abrirCarta()">
+            <div class="env-body"></div>
+            <div class="env-letter">
+                <img src="hello kitty.gif" alt="Kitty Asomandose">
+            </div>
+            <div class="env-front-left"></div>
+            <div class="env-front-right"></div>
+            <div class="env-front-bottom"></div>
+            <div class="env-flap"></div>
+        </div>
+        <div class="tap-text">Toca para abrir 💌</div>
+    </div>
+
+    <!-- PANTALLA 2: LA CARTA -->
+    <div id="pantalla-carta">
+        <div class="carta-container">
+            <h1>Feliz Día, Mi Yuli Preciosa 🩺</h1>
+
+            <div class="gifs-header">
+                <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGprOHJxd3U1NHBqbW1uaWkzMXJrZXpwdHRhZHNpeWd4eXZodjhyayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1sSfhxzWHJ4vC/giphy.gif" alt="Kitty Amor">
+                <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3M3eHhrZTE5Zm82c2l5ejBid2Z5ZWtpOXM0ODJvcDV4ZzBhbWNmcCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/enrq327a3sMIJAS5jA/giphy.gif" alt="Kitty Feliz">
+            </div>
+
+            <div class="icons">
+                💉 🩹 🏥 💊
+            </div>
+
+            <div class="carta-texto">
+                <p class="fade-in">
+                    Hoy es un día sumamente especial para ti, mi amor. Sé perfectamente lo difícil y agotador que ha sido el camino que has recorrido para llegar hasta aquí. He visto de cerca tus desvelos, la presión de los exámenes, tus prácticas cansadas y ese esfuerzo inalcanzable que le pones a cada cosa que aprendes.
+                </p>
+                
+                <p class="fade-in">
+                    A pesar de todo el agotamiento, nunca dejas de brillar. Quiero que sepas que <span class="highlight">no tengo la menor duda de que serás una gran enfermera</span>; serás de esas profesionales extraordinarias que no solo curan el cuerpo, sino que también sanan el alma de sus pacientes con una sonrisa, con tu empatía y con ese corazón tan inmenso y tierno que tienes.
+                </p>
+
+                <div class="center-gif fade-in">
+                    <img src="jump-cat-kawayi-cat.gif" alt="Kitty Abrazo">
+                </div>
+
+                <p class="fade-in">
+                    Tu vocación es tan dulce y protectora como tú. Cada vez que te veo esforzarte con tus uniformes y tus apuntes, me lleno de un orgullo que no cabe en mi pecho. Tienes una luz única que ilumina cualquier lugar que pisas, y sé que esa misma luz será el consuelo de muchas personas cuando más lo necesiten.
+                </p>
+
+                <p class="fade-in">
+                    Nunca olvides lo mucho que vales, lo inteligente que eres y lo inmensamente lejos que vas a llegar. Yo siempre estaré aquí, a tu lado, para apoyarte incondicionalmente. Estaré aquí para escucharte, para celebrarte en cada pequeño y gran triunfo, y sobre todo, <span class="highlight">estaré aquí para cuidarte a ti cuando tú te canses de cuidar a los demás</span>.
+                </p>
+
+                <p class="fade-in">
+                    Feliz Día Internacional de la Enfermería a la mujer más hermosa, a la futura licenciada más brillante y al amor de mi vida.
+                </p>
+            </div>
+
+            <div class="firma fade-in">
+                Con todo mi amor... 🎀
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function abrirCarta() {
+            const wrapper = document.querySelector('.env-wrapper');
+            const pantallaSobre = document.getElementById('pantalla-sobre');
+            const pantallaCarta = document.getElementById('pantalla-carta');
+            
+            // Iniciar animación de apertura del sobre
+            wrapper.classList.add('open');
+            document.querySelector('.tap-text').style.opacity = '0';
+            
+            setTimeout(() => {
+                // Desvanecer la pantalla del sobre
+                pantallaSobre.style.opacity = '0';
+                
+                setTimeout(() => {
+                    // Ocultar sobre y mostrar carta
+                    pantallaSobre.style.display = 'none';
+                    pantallaCarta.style.display = 'block';
+                    
+                    // Pequeño retraso para que la transición CSS de opacidad funcione
+                    setTimeout(() => {
+                        pantallaCarta.style.opacity = '1';
+                    }, 50);
+                    
+                }, 1000);
+            }, 1500);
+        }
+
+        // Sistema de partículas de fondo
+        const iconos = ['💗', '✨', '🌸', '🩺', '🎀'];
+        function crearParticula() {
+            const particula = document.createElement('div');
+            particula.classList.add('particula');
+            particula.innerHTML = iconos[Math.floor(Math.random() * iconos.length)];
+            
+            particula.style.left = Math.random() * 100 + 'vw';
+            particula.style.animationDuration = Math.random() * 4 + 5 + 's';
+            particula.style.fontSize = Math.random() * 1.2 + 0.8 + 'rem';
+            particula.style.opacity = Math.random() * 0.5 + 0.3;
+
+            document.getElementById('particulas-container').appendChild(particula);
+
+            setTimeout(() => {
+                particula.remove();
+            }, 9000);
+        }
+        setInterval(crearParticula, 400);
+
+        // Animación al hacer scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: "0px 0px -20px 0px"
+            });
+
+            const elementosOcultos = document.querySelectorAll('.fade-in');
+            elementosOcultos.forEach((el) => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
